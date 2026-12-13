@@ -6,10 +6,11 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.satisfy.alpinewhispers.AlpineWhispers;
+import net.satisfy.foundation.client.gui.LetsDoConfigScreen;
 
 @Mod(value = AlpineWhispers.MOD_ID, dist = Dist.CLIENT)
 public class AlpineWhispersNeoForgeClientMod {
     public AlpineWhispersNeoForgeClientMod(ModContainer container) {
-        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+        container.registerExtensionPoint(IConfigScreenFactory.class, (modContainer, parent) -> new LetsDoConfigScreen(parent, AlpineWhispers.MOD_ID, screen -> new ConfigurationScreen(modContainer, screen)));
     }
 }

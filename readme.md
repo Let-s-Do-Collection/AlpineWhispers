@@ -24,11 +24,11 @@ Bundle up. We're heading into the mountains.
 
 <br>
 
-Alpine Whispers transforms the highlands into a serene yet lively alpine escape. Snow drifts over timber roofs, distant bells echo through valleys, and the wilderness feels vast, cold, and beautifully alive.
+Alpine Whispers turns the snowy highlands into an alpine landscape. Snow drifts over timber roofs, distant bells echo through the valleys, and the wilderness feels vast and cold.
 
 <br>
 
-Climb higher. Breathe deeper. Stay warm.
+Climb higher and stay warm.
 
 <br>
 
@@ -38,11 +38,10 @@ Climb higher. Breathe deeper. Stay warm.
 
 - Alpine Sheep with unique wool variants  
 - Reindeer that can be ridden by two players  
-- Wildlife adapted to harsh, snowy climates  
 
 <br>
 
-The mountains are not empty. They are simply quiet.
+The mountains are quieter than they look.
 
 <br>
 
@@ -52,7 +51,7 @@ The mountains are not empty. They are simply quiet.
 
 - Improved Snowy Plains and Grove biomes  
 - Richer terrain shaping and layered snow detail  
-- Enhanced vegetation and alpine atmosphere  
+- New alpine vegetation  
 
 <br>
 
@@ -66,7 +65,7 @@ Every step crunches beneath your boots.
 
 - New block sets inspired by traditional Central European timber architecture  
 - Cozy wood variants and structural details  
-- Perfect materials for lodges, chalets, and mountain villages  
+- Materials for lodges, chalets, and mountain villages  
 
 <br>
 
@@ -80,11 +79,11 @@ Build where the frost settles.
 
 - Icicles hanging from frozen rooftops  
 - Wreaths and festive alpine decor  
-- Subtle seasonal touches to complete your snowy builds  
+- Seasonal decor for your snowy builds  
 
 <br>
 
-Small details. Deep immersion.
+A winter village lives in the small details.
 
 <br>
 

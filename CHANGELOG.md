@@ -1,3 +1,17 @@
+[1.0.5]
+
+**Changed**
+* Foundation is no longer bundled inside the mod. It is now a separate required download, Modrinth and CurseForge install it automatically
+* The creative tab tooltip now has a colored frame and shows the mod id, like the other Let's Do mods
+* The config was reorganized to match the other Let's Do mods. Options were renamed, so existing settings reset to their defaults once. The Bathtub fill time is now set in ticks instead of seconds
+* Frosty brick tooltips now show the controls like the other Let's Do mods
+* Items and blocks now show their rarity in the tooltip, like the other Let's Do mods
+
+**Fixed**
+* Some blocks were missing their models and names when the mod was built from source
+* Layered Alpine Gneiss Bricks could be duplicated in the Stonecutter. They are now cut from Alpine Gneiss Bricks instead
+
+***
 [1.0.4]
 
 **Changed**

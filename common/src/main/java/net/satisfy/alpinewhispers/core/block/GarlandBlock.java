@@ -1,5 +1,6 @@
 package net.satisfy.alpinewhispers.core.block;
 
+import net.satisfy.foundation.util.ShapeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -27,7 +28,6 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.satisfy.alpinewhispers.core.util.GeneralUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -57,7 +57,6 @@ public class GarlandBlock extends Block {
         return SHAPE_CACHE.computeIfAbsent(state, GarlandBlock::computeShape);
     }
 
-    // Mirrors the y-rotations in blockstates/garland.json so shapes always match the rendered model.
     private static VoxelShape computeShape(BlockState state) {
         GarlandType type = state.getValue(TYPE);
         VoxelShape base;
@@ -71,7 +70,7 @@ public class GarlandBlock extends Block {
         }
         int facingSteps = (state.getValue(FACING).get2DDataValue() + 2) % 4;
         Direction target = Direction.from2DDataValue((2 + baseSteps + facingSteps) % 4);
-        return GeneralUtil.rotateShape(Direction.NORTH, target, base);
+        return ShapeUtil.rotateShape(Direction.NORTH, target, base);
     }
 
     private static VoxelShape innerShape() {

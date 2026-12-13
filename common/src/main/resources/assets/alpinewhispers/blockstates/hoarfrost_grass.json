@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "alpinewhispers:block/hoarfrost_grass_0"
+      },
+      {
+        "model": "alpinewhispers:block/hoarfrost_grass_1"
+      },
+      {
+        "model": "alpinewhispers:block/hoarfrost_grass_2"
+      }
+    ]
+  }
+}

@@ -115,13 +115,17 @@
   "tooltip.alpinewhispers.privy.info_0": "Bleah... ma di chi è stata questa idea?!",
   "tooltip.alpinewhispers.privy.info_1": "Clicca col tasto destro con oggetti commestibili avanzati per trasformarli in carne marcia. Ha una piccola probabilità di produrre farina d'ossa.",
   "tooltip.alpinewhispers.sink.info_0": "Clicca col tasto destro per riempire d'acqua.",
+  "tooltip.alpinewhispers.arolla_pine_sink.info_0": "Clicca col tasto destro per riempire d'acqua.",
+  "tooltip.alpinewhispers.arolla_pine_washbasin.info_0": "Clicca col tasto destro per riempire d'acqua.",
   "tooltip.alpinewhispers.sink.info_1": "Quando è pieno, usa un secchio per raccogliere l'acqua.",
+  "tooltip.alpinewhispers.arolla_pine_sink.info_1": "Quando è pieno, usa un secchio per raccogliere l'acqua.",
+  "tooltip.alpinewhispers.arolla_pine_washbasin.info_1": "Quando è pieno, usa un secchio per raccogliere l'acqua.",
   "tooltip.alpinewhispers.snowy_leaves.info_0": "Clicca col tasto destro con una palla di neve per coprire le foglie di neve.",
   "tooltip.alpinewhispers.snowy_leaves.info_1": "Clicca col tasto destro per rimuovere la neve.",
   "tooltip.alpinewhispers.splitstone.info_0": "Può essere trasformato in un sentiero con un piccone.",
   "tooltip.alpinewhispers.tooltip_information.hold": "Tieni premuto %s per maggiori informazioni",
   "tooltip.alpinewhispers.tree_baubles.info_0": "Clicca col tasto destro mentre lo tieni in mano per piazzarlo sulle foglie.",
   "tooltip.alpinewhispers.tree_baubles.info_1": "Tieni premuto Shift e clicca col tasto destro per rimuoverlo.",
-  "tooltip.alpinewhispers.wardrobe.info_0": "Clicca col tasto destro per aprire o chiudere.",
-  "tooltip.alpinewhispers.wardrobe.info_1": "Usalo per riporre le armature."
+  "tooltip.alpinewhispers.arolla_pine_wardrobe.info_0": "Clicca col tasto destro per aprire o chiudere.",
+  "tooltip.alpinewhispers.arolla_pine_wardrobe.info_1": "Usalo per riporre le armature."
 }

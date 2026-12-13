@@ -1,5 +1,6 @@
 package net.satisfy.alpinewhispers.core.registry;
 
+import net.satisfy.foundation.util.RegistryUtil;
 import dev.architectury.core.item.ArchitecturySpawnEggItem;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.Registrar;
@@ -26,10 +27,14 @@ import net.satisfy.alpinewhispers.core.block.*;
 import net.satisfy.alpinewhispers.core.block.CozyBedBlock;
 import net.satisfy.alpinewhispers.core.config.AlpineWhispersConfig;
 import net.satisfy.alpinewhispers.core.item.BreadOnAStickItem;
-import net.satisfy.alpinewhispers.core.item.FoodBlockItem;
 import net.satisfy.alpinewhispers.core.item.TreeBaublesItem;
+import net.satisfy.foundation.block.CabinetBlock;
+import net.satisfy.foundation.block.DresserBlock;
+import net.satisfy.foundation.block.WardrobeBlock;
+import net.satisfy.foundation.block.WindowBlock;
+import net.satisfy.foundation.food.FoodBlock;
+import net.satisfy.foundation.food.PlaceableEffectFoodItem;
 import net.satisfy.alpinewhispers.core.item.WinterHatItem;
-import net.satisfy.alpinewhispers.core.util.GeneralUtil;
 
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -83,14 +88,14 @@ public class ObjectRegistry {
     public static final RegistrySupplier<Block> AROLLA_PINE_SAPLING = registerWithItem("arolla_pine_sapling", () -> new SaplingBlock(new TreeGrower("arolla_pine_mid", Optional.empty(), Optional.of(configuredFeatureKey("arolla_pine_mid")), Optional.empty()), BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_SAPLING)));
     public static final RegistrySupplier<Block> AROLLA_PINE_BED = registerWithItem("arolla_pine_bed", () -> new CozyBedBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GRAY_BED).sound(SoundType.WOOD).strength(0.2F).noOcclusion()));
     public static final RegistrySupplier<Block> AROLLA_PINE_SOFA = registerWithItem("arolla_pine_sofa", () -> new SofaBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).sound(SoundType.WOOD).mapColor(MapColor.COLOR_LIGHT_GRAY)));
-    public static final RegistrySupplier<Block> AROLLA_PINE_DRESSER = registerWithItem("arolla_pine_dresser", () -> new DresserBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS), () -> SoundEvents.WOODEN_TRAPDOOR_OPEN, () -> SoundEvents.WOODEN_TRAPDOOR_CLOSE));
+    public static final RegistrySupplier<Block> AROLLA_PINE_DRESSER = registerWithItem("arolla_pine_dresser", () -> new DresserBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS), () -> EntityTypeRegistry.CABINET_BLOCK_ENTITY.get(), () -> SoundEvents.WOODEN_TRAPDOOR_OPEN, () -> SoundEvents.WOODEN_TRAPDOOR_CLOSE));
     public static final RegistrySupplier<Block> AROLLA_PINE_SINK = registerWithItem("arolla_pine_sink", () -> new SinkBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS), false));
     public static final RegistrySupplier<Block> AROLLA_PINE_WASHBASIN = registerWithItem("arolla_pine_washbasin", () -> new SinkBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS), true));
-    public static final RegistrySupplier<Block> AROLLA_PINE_CABINET = registerWithItem("arolla_pine_cabinet", () -> new CabinetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS), () -> SoundEvents.WOODEN_TRAPDOOR_OPEN, () -> SoundEvents.WOODEN_TRAPDOOR_CLOSE, () -> false));
-    public static final RegistrySupplier<Block> AROLLA_PINE_COOKING_AISLE = registerWithItem("arolla_pine_cooking_aisle", () -> new ConnectibleCabinetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS), () -> SoundEvents.WOODEN_TRAPDOOR_OPEN, () -> SoundEvents.WOODEN_TRAPDOOR_CLOSE, () -> false));
-    public static final RegistrySupplier<Block> AROLLA_PINE_WALL_CABINET = registerWithItem("arolla_pine_wall_cabinet", () -> new CabinetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS), () -> SoundEvents.WOODEN_TRAPDOOR_OPEN, () -> SoundEvents.WOODEN_TRAPDOOR_CLOSE, () -> true));
+    public static final RegistrySupplier<Block> AROLLA_PINE_CABINET = registerWithItem("arolla_pine_cabinet", () -> new CabinetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS), () -> EntityTypeRegistry.CABINET_BLOCK_ENTITY.get(), SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundEvents.WOODEN_TRAPDOOR_CLOSE));
+    public static final RegistrySupplier<Block> AROLLA_PINE_COOKING_AISLE = registerWithItem("arolla_pine_cooking_aisle", () -> new CookingAisleBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS), () -> EntityTypeRegistry.CABINET_BLOCK_ENTITY.get(), () -> SoundEvents.WOODEN_TRAPDOOR_OPEN, () -> SoundEvents.WOODEN_TRAPDOOR_CLOSE));
+    public static final RegistrySupplier<Block> AROLLA_PINE_WALL_CABINET = registerWithItem("arolla_pine_wall_cabinet", () -> new WallCabinetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS), () -> EntityTypeRegistry.CABINET_BLOCK_ENTITY.get(), SoundEvents.WOODEN_TRAPDOOR_OPEN, SoundEvents.WOODEN_TRAPDOOR_CLOSE));
     public static final RegistrySupplier<Block> AROLLA_PINE_SMOKER = registerWithItem("arolla_pine_smoker", () -> new SmokeOvenBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SMOKER)));
-    public static final RegistrySupplier<Block> AROLLA_PINE_WARDROBE = registerWithItem("arolla_pine_wardrobe", () -> new WardrobeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).sound(SoundType.WOOD).mapColor(MapColor.TERRACOTTA_WHITE)));
+    public static final RegistrySupplier<Block> AROLLA_PINE_WARDROBE = registerWithItem("arolla_pine_wardrobe", () -> new WardrobeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).sound(SoundType.WOOD).mapColor(MapColor.TERRACOTTA_WHITE), () -> EntityTypeRegistry.WARDROBE_BLOCK_ENTITY.get()));
     public static final RegistrySupplier<Block> AROLLA_PINE_BATHTUB = registerWithItem("arolla_pine_bathtub", () -> new BathtubBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS).noOcclusion().strength(1.5f, 3.0f)));
     public static final RegistrySupplier<Block> AROLLA_PINE_PRIVY = registerWithItem("arolla_pine_privy", () -> new PrivyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS)));
     public static final RegistrySupplier<Block> AROLLA_PINE_TABLE = registerWithItem("arolla_pine_table", () -> new TableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).pushReaction(PushReaction.IGNORE)));
@@ -118,7 +123,7 @@ public class ObjectRegistry {
     public static final RegistrySupplier<Item> REINDEER = registerItem("reindeer", () -> new Item(getSettings().food(Foods.MUTTON)));
     public static final RegistrySupplier<Item> COOKED_REINDEER = registerItem("cooked_reindeer", () -> new Item(getSettings().food(Foods.COOKED_MUTTON)));
     public static final RegistrySupplier<Block> COOKED_REINDEER_DISH_BLOCK = registerWithoutItem("cooked_reindeer_dish", () -> new FoodBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE), 4, reindeerDishFood()));
-    public static final RegistrySupplier<Item> COOKED_REINDEER_DISH = registerItem("cooked_reindeer_dish", () -> new FoodBlockItem(COOKED_REINDEER_DISH_BLOCK.get(), getSettings().food(reindeerDishFood())));
+    public static final RegistrySupplier<Item> COOKED_REINDEER_DISH = registerItem("cooked_reindeer_dish", () -> new PlaceableEffectFoodItem(COOKED_REINDEER_DISH_BLOCK.get(), getSettings().food(reindeerDishFood())));
     public static final RegistrySupplier<Item> BREAD_ON_A_STICK = registerItem("bread_on_a_stick", () -> new BreadOnAStickItem(new Item.Properties().durability(25)));
     public static final RegistrySupplier<Item> WINTER_HAT = registerItem("winter_hat", () -> new WinterHatItem(ArmorMaterialRegistry.WINTER_HAT.value(), ArmorItem.Type.HELMET, getSettings().rarity(Rarity.RARE).stacksTo(1), AlpineWhispers.identifier("textures/models/armor/winter_hat_layer_1.png")));
 
@@ -164,14 +169,14 @@ public class ObjectRegistry {
     }
 
     public static <T extends Block> RegistrySupplier<T> registerWithItem(String name, Supplier<T> block) {
-        return GeneralUtil.registerWithItem(BLOCKS, BLOCK_REGISTRAR, ITEMS, ITEM_REGISTRAR, AlpineWhispers.identifier(name), block);
+        return RegistryUtil.registerWithItem(BLOCKS, BLOCK_REGISTRAR, ITEMS, ITEM_REGISTRAR, AlpineWhispers.identifier(name), block);
     }
 
     public static <T extends Block> RegistrySupplier<T> registerWithoutItem(String path, Supplier<T> block) {
-        return GeneralUtil.registerWithoutItem(BLOCKS, BLOCK_REGISTRAR, AlpineWhispers.identifier(path), block);
+        return RegistryUtil.registerWithoutItem(BLOCKS, BLOCK_REGISTRAR, AlpineWhispers.identifier(path), block);
     }
 
     public static <T extends Item> RegistrySupplier<T> registerItem(String path, Supplier<T> itemSupplier) {
-        return GeneralUtil.registerItem(ITEMS, ITEM_REGISTRAR, AlpineWhispers.identifier(path), itemSupplier);
+        return RegistryUtil.registerItem(ITEMS, ITEM_REGISTRAR, AlpineWhispers.identifier(path), itemSupplier);
     }
 }

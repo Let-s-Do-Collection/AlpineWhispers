@@ -21,7 +21,6 @@ public class StarTopperRenderer implements BlockEntityRenderer<StarTopperBlockEn
     private static final float BOB_AMPLITUDE = 0.03F;
     private static final int HALO_SEGMENTS = 20;
     private static final float HALO_RADIUS = 0.42F;
-    // Star centre in the block, the cross model's texture is centred on the upper part of the block.
     private static final float CENTER_Y = 0.68F;
 
     public StarTopperRenderer(BlockEntityRendererProvider.Context context) {
@@ -31,7 +30,6 @@ public class StarTopperRenderer implements BlockEntityRenderer<StarTopperBlockEn
     public void render(StarTopperBlockEntity star, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         if (star.getLevel() == null) return;
         float time = star.getLevel().getGameTime() + partial;
-        // Offset per position so neighbouring stars don't spin in lockstep.
         float seed = (star.getBlockPos().hashCode() & 255) * 1.4F;
         BlockState state = star.getBlockState();
 
@@ -51,7 +49,6 @@ public class StarTopperRenderer implements BlockEntityRenderer<StarTopperBlockEn
         float alpha = 0.18F + 0.12F * breathing;
         float radius = HALO_RADIUS * (0.9F + 0.15F * breathing);
         if (star.isCrowning()) {
-            // Flash as each wave of lights starts on the tree below.
             float sinceWave = (time % StarTopperBlockEntity.WAVE_TICKS);
             float flash = (float) Math.exp(-sinceWave * 0.12F);
             alpha += 0.4F * flash;

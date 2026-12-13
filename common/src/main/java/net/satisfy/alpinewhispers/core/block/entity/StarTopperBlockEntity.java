@@ -23,11 +23,6 @@ import org.joml.Vector3f;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Client side only state: a star on top of a decorated tree "crowns" it at night and sends a wave of sparkles
- * down through the fairy lights, baubles and garlands below, with a chime every other wave. A redstone signal
- * lights it up during the day as well.
- */
 public class StarTopperBlockEntity extends BlockEntity {
     public static final int WAVE_TICKS = 120;
     private static final float WAVE_SPEED = 0.3F;
@@ -96,7 +91,6 @@ public class StarTopperBlockEntity extends BlockEntity {
         }
     }
 
-    // Short glints around the star's points; animateTick is too rare for a single block to look alive.
     private static void glint(Level level, BlockPos pos, RandomSource random) {
         if (random.nextFloat() >= 0.15F) return;
         float angle = random.nextFloat() * Mth.TWO_PI;

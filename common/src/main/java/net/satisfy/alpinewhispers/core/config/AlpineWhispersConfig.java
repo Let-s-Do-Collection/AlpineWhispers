@@ -22,7 +22,7 @@ public final class AlpineWhispersConfig {
     public static boolean groveAmbienceEnabled = true;
     public static boolean fallingNeedlesEnabled = true;
 
-    public static int bathtubFillSeconds = 45;
+    public static int bathtubFillDuration = 900;
     public static boolean bathtubCleansesEffects = true;
     public static boolean bathtubDrownsZombies = true;
     public static boolean bathtubSteam = true;

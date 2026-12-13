@@ -1,6 +1,5 @@
 build/
 *.ipr
-fabric/src/main/generated/
 run/
 *.iws
 out/
@@ -9,7 +8,6 @@ out/
 output/
 bin/
 libs/
-fabric/src/main/generated/.cache/
 .classpath
 .project
 .idea/

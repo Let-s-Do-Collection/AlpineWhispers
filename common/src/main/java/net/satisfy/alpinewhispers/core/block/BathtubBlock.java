@@ -1,5 +1,6 @@
 package net.satisfy.alpinewhispers.core.block;
 
+import net.satisfy.foundation.seat.SeatUtil;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -51,7 +52,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.satisfy.alpinewhispers.core.block.entity.BathtubBlockEntity;
 import net.satisfy.alpinewhispers.core.config.AlpineWhispersConfig;
 import net.satisfy.alpinewhispers.core.registry.EntityTypeRegistry;
-import net.satisfy.alpinewhispers.core.util.GeneralUtil;
 import net.satisfy.foundation.registry.FoundationParticles;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -185,13 +185,13 @@ public class BathtubBlock extends Block implements EntityBlock {
         boolean filling = tub.isFilling();
 
         if (hit.getBlockPos().equals(head) && hit.getDirection() != Direction.DOWN && stack.isEmpty() && !filled && !filling && !isFullState) {
-            tub.startFilling(AlpineWhispersConfig.bathtubFillSeconds * 20);
+            tub.startFilling(AlpineWhispersConfig.bathtubFillDuration);
             level.playSound(null, head, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0f, 1.0f);
             return ItemInteractionResult.CONSUME;
         }
 
         if ((stack.is(Items.WATER_BUCKET) || stack.is(Items.GLASS_BOTTLE)) && !filled && !filling && !isFullState) {
-            tub.startFilling(AlpineWhispersConfig.bathtubFillSeconds * 20);
+            tub.startFilling(AlpineWhispersConfig.bathtubFillDuration);
             level.playSound(null, head, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0f, 1.0f);
             if (!player.isCreative()) {
                 if (stack.is(Items.WATER_BUCKET)) {
@@ -227,7 +227,7 @@ public class BathtubBlock extends Block implements EntityBlock {
         }
 
         if ((filled || isFullState) && player.getVehicle() == null) {
-            return GeneralUtil.onUse(level, player, hand, hit, -0.2);
+            return SeatUtil.onUse(level, player, hand, hit, -0.2);
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
@@ -245,7 +245,6 @@ public class BathtubBlock extends Block implements EntityBlock {
         double ySurface = pos.getY() + 0.475 + 0.46 * ratio + 0.01;
 
         if (filling) {
-            // Faucet outlet sits centred across the tub, 3px in from the head end, 13px high.
             Vec3 spout = tubToWorld(pos, f, 0.5, 0.8125, 0.1875);
             double fall = spout.y - ySurface;
             int seg = Math.max(2, (int) (fall * 10));
@@ -262,7 +261,6 @@ public class BathtubBlock extends Block implements EntityBlock {
             }
         }
 
-        // Warm bath water steams, and noticeably more so in snowy biomes.
         float steamChance = (filling ? 0.15f : 0.08f) * ratio;
         if (level.getBiome(pos).value().coldEnoughToSnow(pos)) steamChance *= 2.5f;
         if (AlpineWhispersConfig.bathtubSteam && r.nextFloat() < steamChance) {
@@ -280,7 +278,6 @@ public class BathtubBlock extends Block implements EntityBlock {
         return tubToWorld(head, f, 0.25 + r.nextDouble() * 0.5, 0, 0.3 + r.nextDouble() * 1.4);
     }
 
-    // Tub-local coordinates: x across the tub, z from the head end (0) to the foot end (2).
     private static Vec3 tubToWorld(BlockPos head, Direction f, double x, double y, double z) {
         Direction back = f.getOpposite();
         Direction side = f.getClockWise();
@@ -327,7 +324,7 @@ public class BathtubBlock extends Block implements EntityBlock {
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
         if (state.getBlock() != newState.getBlock()) {
-            GeneralUtil.onStateReplaced(level, pos);
+            SeatUtil.onStateReplaced(level, pos);
         }
         super.onRemove(state, level, pos, newState, isMoving);
     }

@@ -5,7 +5,6 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.renderer.RenderType;
 
 public final class AWRenderTypes extends RenderType {
-    // Additive glow that never writes depth, so it can't punch holes into translucent things drawn after it.
     public static final RenderType GLOW = create("alpinewhispers_glow", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 256, false, true,
             CompositeState.builder()
                     .setShaderState(RENDERTYPE_LIGHTNING_SHADER)

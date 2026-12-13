@@ -1,5 +1,6 @@
 package net.satisfy.alpinewhispers.core.block.entity;
 
+import net.satisfy.foundation.util.LibUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -17,7 +18,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.satisfy.alpinewhispers.core.block.BathtubBlock;
 import net.satisfy.alpinewhispers.core.registry.EntityTypeRegistry;
-import net.satisfy.alpinewhispers.core.util.GeneralUtil;
 import org.jetbrains.annotations.NotNull;
 
 public class BathtubBlockEntity extends BlockEntity {
@@ -71,13 +71,11 @@ public class BathtubBlockEntity extends BlockEntity {
     }
 
 
-    // The client advances on its own while filling; server syncs only correct drift.
     public static void clientTick(BathtubBlockEntity be) {
         be.clientProgress = be.progress;
         if (be.filling && be.progress < be.total) be.progress++;
         be.prevKnob = be.knob;
         be.knob = Mth.approach(be.knob, be.filling ? 1.0F : 0.0F, 0.1F);
-        // Water keeps rocking for a moment after the tap closes.
         be.prevSlosh = be.slosh;
         be.slosh = be.filling ? Mth.approach(be.slosh, 1.0F, 0.05F) : be.slosh * 0.97F;
     }
@@ -119,7 +117,6 @@ public class BathtubBlockEntity extends BlockEntity {
         filling = tag.getBoolean("filling");
         progress = tag.getInt("progress");
         Level l = level;
-        // Small corrections while filling are absorbed smoothly instead of snapping the water level.
         if (l != null && l.isClientSide && wasFilling && filling && Math.abs(predicted - progress) <= 10) {
             progress = Math.max(progress, predicted);
         } else {
@@ -155,7 +152,7 @@ public class BathtubBlockEntity extends BlockEntity {
     private void sync() {
         if (level instanceof ServerLevel s) {
             Packet<ClientGamePacketListener> pkt = getUpdatePacket();
-            for (ServerPlayer p : GeneralUtil.tracking(s, worldPosition)) p.connection.send(pkt);
+            for (ServerPlayer p : LibUtil.tracking(s, worldPosition)) p.connection.send(pkt);
         }
     }
 

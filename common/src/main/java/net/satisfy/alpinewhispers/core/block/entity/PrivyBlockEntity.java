@@ -1,5 +1,7 @@
 package net.satisfy.alpinewhispers.core.block.entity;
 
+import net.satisfy.foundation.util.LibUtil;
+import net.satisfy.foundation.seat.SeatUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -25,7 +27,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.satisfy.alpinewhispers.core.block.PrivyBlock;
 import net.satisfy.alpinewhispers.core.registry.EntityTypeRegistry;
-import net.satisfy.alpinewhispers.core.util.GeneralUtil;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayDeque;
@@ -58,7 +59,7 @@ public class PrivyBlockEntity extends BlockEntity implements Clearable {
 
     private void tickSit(ServerLevel level, BlockPos pos) {
         Player seated = null;
-        var chair = GeneralUtil.getChairEntity(level, pos);
+        var chair = SeatUtil.getChairEntity(level, pos);
         if (chair != null && !chair.getPassengers().isEmpty() && chair.getPassengers().get(0) instanceof Player player) {
             seated = player;
         }
@@ -137,14 +138,14 @@ public class PrivyBlockEntity extends BlockEntity implements Clearable {
                 }
             }
         }
-        GeneralUtil.popResourceFromFace(level, pos, Direction.UP, itemStack);
+        LibUtil.popResourceFromFace(level, pos, Direction.UP, itemStack);
     }
 
     public void releaseAll(ServerLevel level, BlockPos pos) {
         for (int i = 0; i < inventory.getContainerSize(); i++) {
             ItemStack stack = inventory.getItem(i);
             if (!stack.isEmpty()) {
-                GeneralUtil.popResourceFromFace(level, pos, Direction.UP, stack.copy());
+                LibUtil.popResourceFromFace(level, pos, Direction.UP, stack.copy());
                 inventory.setItem(i, ItemStack.EMPTY);
             }
         }
@@ -155,7 +156,7 @@ public class PrivyBlockEntity extends BlockEntity implements Clearable {
     public void dropAll(ServerLevel level, BlockPos pos) {
         releaseAll(level, pos);
         for (Pending pending : queue) {
-            GeneralUtil.popResourceFromFace(level, pos, Direction.UP, pending.stack().copy());
+            LibUtil.popResourceFromFace(level, pos, Direction.UP, pending.stack().copy());
         }
         queue.clear();
         setChanged();

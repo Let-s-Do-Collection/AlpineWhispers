@@ -16,14 +16,6 @@ dependencies {
     modCompileOnlyApi("net.satisfy.foundation:foundation-common:${rootProject.foundation_version}") { transitive = false }
 }
 
-sourceSets {
-    main {
-        resources {
-            srcDir(project(":fabric").file("src/main/generated"))
-        }
-    }
-}
-
 publishing {
     publications {
         mavenCommon(MavenPublication) {
@@ -31,4 +23,9 @@ publishing {
             from components.java
         }
     }
+}
+
+tasks.register("release") {
+    group = "publishing"
+    dependsOn([":fabric", ":neoforge"].collect { path -> project(path).tasks.matching { it.name == "modrinth" || it.name.startsWith("curseforge") } })
 }

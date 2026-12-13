@@ -26,7 +26,6 @@ public class BathtubModel extends Model {
 		this.knobRight = cubes.getChild("knob_right");
 	}
 
-	// Hot and cold tap turn in opposite directions; 0 is closed, 1 fully open.
 	public void setKnobs(float open) {
 		float angle = open * (float) Math.PI * 0.5F;
 		knobLeft.yRot = angle;

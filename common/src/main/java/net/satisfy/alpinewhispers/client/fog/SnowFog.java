@@ -57,7 +57,6 @@ public final class SnowFog {
         }
 
         end = renderDistance - (renderDistance - end) * AlpineWhispersConfig.fogStrengthPercent / 100.0F;
-        // Fade the fog out under roofs and in caves instead of filling interiors.
         end = Math.max(MIN_END, Mth.lerp(skyExposure(level, cameraPos), renderDistance, end));
         if (end >= renderDistance - 1.0F) {
             return null;

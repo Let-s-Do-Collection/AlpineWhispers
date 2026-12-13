@@ -17,6 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.satisfy.alpinewhispers.AlpineWhispers;
+import net.satisfy.foundation.client.render.FluidBoxRenderer;
 import net.satisfy.alpinewhispers.client.renderer.model.BathtubModel;
 import net.satisfy.alpinewhispers.core.block.BathtubBlock;
 import net.satisfy.alpinewhispers.core.block.entity.BathtubBlockEntity;
@@ -29,7 +30,6 @@ public class BathtubRenderer implements BlockEntityRenderer<BathtubBlockEntity> 
     private static final ResourceLocation TEXTURE = AlpineWhispers.identifier("textures/entity/bathtub.png");
     private static final ResourceLocation WATER_STILL = ResourceLocation.withDefaultNamespace("block/water_still");
 
-    // Water surface in tub-local space: x across the tub, z along it (head block = z 0..1, foot block = z 1..2).
     private static final float WATER_X_MIN = 3f / 16f;
     private static final float WATER_X_MAX = 13f / 16f;
     private static final float WATER_Z_MIN = 3f / 16f;
@@ -40,7 +40,6 @@ public class BathtubRenderer implements BlockEntityRenderer<BathtubBlockEntity> 
     private static final int GRID_Z = 8;
     private static final float SLOSH_AMPLITUDE = 0.012f;
     private static final float RIPPLE_AMPLITUDE = 0.01f;
-    // Where the faucet stream hits the water, in tub-local space.
     private static final float SPOUT_X = 0.5f;
     private static final float SPOUT_Z = 0.1875f;
 
@@ -71,7 +70,6 @@ public class BathtubRenderer implements BlockEntityRenderer<BathtubBlockEntity> 
         float ratio = be.getFillRatio(partial);
         if (ratio <= 0f) return;
 
-        // Tub-local frame: origin at the head block's outer corner, +z running from head towards foot.
         pose.pushPose();
         pose.translate(0.5, 0.0, 0.5);
         pose.mulPose(Axis.YP.rotationDegrees(180f - f.toYRot()));
@@ -89,10 +87,9 @@ public class BathtubRenderer implements BlockEntityRenderer<BathtubBlockEntity> 
         float slosh = be.getSlosh(partial);
         float ripple = be.isFilling() ? 1f : 0f;
 
-        VertexConsumer vc = FluidRenderer.getFluidBuilder(buffers);
+        VertexConsumer vc = FluidBoxRenderer.buffer(buffers);
         Matrix4f m = pose.last().pose();
 
-        // A grid instead of one quad so the surface can wave; cells never cross a block edge so the sprite tiles per block.
         List<Float> zCuts = new ArrayList<>();
         zCuts.add(WATER_Z_MIN);
         for (float z = (float) Math.ceil(WATER_Z_MIN * GRID_Z) / GRID_Z; z < WATER_Z_MAX; z += 1f / GRID_Z) {
@@ -116,7 +113,6 @@ public class BathtubRenderer implements BlockEntityRenderer<BathtubBlockEntity> 
         }
     }
 
-    // Rolling swell along the tub plus rings spreading from where the stream hits the water.
     private static float wave(float x, float z, float time, float slosh, float ripple) {
         float height = 0f;
         if (slosh > 0.001f) {

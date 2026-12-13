@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "frosty=false": {
+      "model": "alpinewhispers:block/mossy_alpine_gneiss_bricks"
+    },
+    "frosty=true": {
+      "model": "alpinewhispers:block/frosty_alpine_gneiss_bricks"
+    }
+  }
+}

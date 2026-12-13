@@ -115,13 +115,17 @@
   "tooltip.alpinewhispers.privy.info_0": "Оу... чья это была идея?!",
   "tooltip.alpinewhispers.privy.info_1": "Нажмите ПКМ едой, чтобы перемолоть её в гнилую плоть. С небольшим шансом получится костная мука.",
   "tooltip.alpinewhispers.sink.info_0": "Нажмите ПКМ, чтобы наполнить водой.",
+  "tooltip.alpinewhispers.arolla_pine_sink.info_0": "Нажмите ПКМ, чтобы наполнить водой.",
+  "tooltip.alpinewhispers.arolla_pine_washbasin.info_0": "Нажмите ПКМ, чтобы наполнить водой.",
   "tooltip.alpinewhispers.sink.info_1": "Воду из наполненной раковины можно забрать ведром.",
+  "tooltip.alpinewhispers.arolla_pine_sink.info_1": "Воду из наполненной раковины можно забрать ведром.",
+  "tooltip.alpinewhispers.arolla_pine_washbasin.info_1": "Воду из наполненной раковины можно забрать ведром.",
   "tooltip.alpinewhispers.snowy_leaves.info_0": "Нажмите ПКМ снежком, чтобы покрыть листья снегом.",
   "tooltip.alpinewhispers.snowy_leaves.info_1": "Нажмите ПКМ, чтобы убрать снег.",
   "tooltip.alpinewhispers.splitstone.info_0": "Можно превратить в тропинку с помощью кирки.",
   "tooltip.alpinewhispers.tooltip_information.hold": "Удерживайте %s для подробностей",
   "tooltip.alpinewhispers.tree_baubles.info_0": "Нажмите ПКМ с предметом в руке, чтобы повесить на листья.",
   "tooltip.alpinewhispers.tree_baubles.info_1": "Нажмите Shift+ПКМ, чтобы убрать.",
-  "tooltip.alpinewhispers.wardrobe.info_0": "Нажмите ПКМ, чтобы открыть или закрыть.",
-  "tooltip.alpinewhispers.wardrobe.info_1": "Внутри можно хранить броню."
+  "tooltip.alpinewhispers.arolla_pine_wardrobe.info_0": "Нажмите ПКМ, чтобы открыть или закрыть.",
+  "tooltip.alpinewhispers.arolla_pine_wardrobe.info_1": "Внутри можно хранить броню."
 }

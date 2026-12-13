@@ -115,13 +115,17 @@
   "tooltip.alpinewhispers.privy.info_0": "うわぁ…一体これは誰のアイデアなんだ?!",
   "tooltip.alpinewhispers.privy.info_1": "余っている食用アイテムを右クリックすると、それらを粉砕して腐肉にすることができます。ごくまれに骨粉が生成されることもあります。",
   "tooltip.alpinewhispers.sink.info_0": "右クリックして水を満たします。",
+  "tooltip.alpinewhispers.arolla_pine_sink.info_0": "右クリックして水を満たします。",
+  "tooltip.alpinewhispers.arolla_pine_washbasin.info_0": "右クリックして水を満たします。",
   "tooltip.alpinewhispers.sink.info_1": "水が満たされている場合、バケツで水を汲むことができます",
+  "tooltip.alpinewhispers.arolla_pine_sink.info_1": "水が満たされている場合、バケツで水を汲むことができます",
+  "tooltip.alpinewhispers.arolla_pine_washbasin.info_1": "水が満たされている場合、バケツで水を汲むことができます",
   "tooltip.alpinewhispers.snowy_leaves.info_0": "雪玉を持った状態で右クリックすると、葉を雪で覆います。",
   "tooltip.alpinewhispers.snowy_leaves.info_1": "右クリックで雪をはらいます",
   "tooltip.alpinewhispers.splitstone.info_0": "ツルハシを使って道ブロックに変形させることができます。",
   "tooltip.alpinewhispers.tooltip_information.hold": "%sを押して詳細を表示",
   "tooltip.alpinewhispers.tree_baubles.info_0": "手に持った状態で右クリックすると、葉の上に配置できます。",
   "tooltip.alpinewhispers.tree_baubles.info_1": "Shift+右クリックで取り除きます。",
-  "tooltip.alpinewhispers.wardrobe.info_0": "右クリックで開閉します。",
-  "tooltip.alpinewhispers.wardrobe.info_1": "防具の保管に使用できます。"
+  "tooltip.alpinewhispers.arolla_pine_wardrobe.info_0": "右クリックで開閉します。",
+  "tooltip.alpinewhispers.arolla_pine_wardrobe.info_1": "防具の保管に使用できます。"
 }

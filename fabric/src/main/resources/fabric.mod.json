@@ -13,15 +13,12 @@
     "sources": "https://github.com/Let-s-Do-Collection/AlpineWhispers",
     "issues": "https://github.com/satisfyu/Let-s-Do-Hub"
   },
-  "license": "Custom",
+  "license": "All-Rights-Reserved",
   "icon": "pack.png",
   "environment": "*",
   "entrypoints": {
     "main": [
       "net.satisfy.alpinewhispers.fabric.AlpineWhispersFabric"
-    ],
-    "fabric-datagen": [
-      "net.satisfy.alpinewhispers.fabric.datagen.AlpineWhispersDatagen"
     ],
     "client": [
       "net.satisfy.alpinewhispers.fabric.client.AlpineWhispersClientFabric"
@@ -38,7 +35,7 @@
     "fabric-api": "*",
     "minecraft": "~1.21.1",
     "architectury": ">=13.0.8",
-    "foundation": ">=1.0.6",
+    "foundation": ">=1.1.0",
     "cloth-config": "*"
   }
 }

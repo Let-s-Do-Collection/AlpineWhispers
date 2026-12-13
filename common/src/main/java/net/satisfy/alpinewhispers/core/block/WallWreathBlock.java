@@ -1,5 +1,6 @@
 package net.satisfy.alpinewhispers.core.block;
 
+import net.satisfy.foundation.util.ShapeUtil;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -16,7 +17,6 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.satisfy.alpinewhispers.core.util.GeneralUtil;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collections;
@@ -55,6 +55,6 @@ public class WallWreathBlock extends FairyLightsBlock {
         shape = Shapes.join(shape, Shapes.box(0.125, 0.125, 0.75, 0.875, 0.875, 1), BooleanOp.OR);
         shape = Shapes.join(shape, Shapes.box(0.375, 0.375, 0.75, 0.625, 0.625, 1), BooleanOp.OR);
         shape = Shapes.join(shape, Shapes.box(0.4375, 0.625, 0.6875, 0.5625, 0.75, 0.75), BooleanOp.OR);
-        return GeneralUtil.rotateShape(Direction.NORTH, direction, shape);
+        return ShapeUtil.rotateShape(Direction.NORTH, direction, shape);
     }
 }

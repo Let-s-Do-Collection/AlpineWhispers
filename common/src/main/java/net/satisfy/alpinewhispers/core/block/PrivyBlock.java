@@ -1,5 +1,7 @@
 package net.satisfy.alpinewhispers.core.block;
 
+import net.satisfy.foundation.util.ShapeUtil;
+import net.satisfy.foundation.seat.SeatUtil;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.Util;
 import net.minecraft.client.gui.screens.Screen;
@@ -46,7 +48,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.satisfy.alpinewhispers.core.block.entity.PrivyBlockEntity;
 import net.satisfy.alpinewhispers.core.registry.EntityTypeRegistry;
-import net.satisfy.alpinewhispers.core.util.GeneralUtil;
 import net.satisfy.foundation.registry.FoundationParticles;
 import org.jetbrains.annotations.NotNull;
 
@@ -121,7 +122,7 @@ public class PrivyBlock extends BaseEntityBlock {
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        ItemInteractionResult result = GeneralUtil.onUse(level, player, InteractionHand.MAIN_HAND, hit, -0.3);
+        ItemInteractionResult result = SeatUtil.onUse(level, player, InteractionHand.MAIN_HAND, hit, -0.3);
         return result.consumesAction() ? InteractionResult.sidedSuccess(level.isClientSide) : InteractionResult.PASS;
     }
 
@@ -249,7 +250,7 @@ public class PrivyBlock extends BaseEntityBlock {
 
     public static final Map<Direction, VoxelShape> SHAPE = Util.make(new HashMap<>(), map -> {
         for (Direction direction : Direction.Plane.HORIZONTAL.stream().toList()) {
-            map.put(direction, GeneralUtil.rotateShape(Direction.NORTH, direction, voxelShapeSupplier.get()));
+            map.put(direction, ShapeUtil.rotateShape(Direction.NORTH, direction, voxelShapeSupplier.get()));
         }
     });
 

@@ -24,10 +24,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.satisfy.alpinewhispers.core.entity.ai.AnimationAttackGoal;
-import net.satisfy.alpinewhispers.core.entity.ai.EntityWithAttackAnimation;
+import net.satisfy.foundation.entity.ai.AnimationAttackGoal;
+import net.satisfy.foundation.entity.ai.AttackAnimationMob;
 import net.satisfy.alpinewhispers.core.registry.EntityTypeRegistry;
 import net.satisfy.alpinewhispers.core.registry.SoundEventRegistry;
 import org.jetbrains.annotations.NotNull;
@@ -35,7 +36,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.EnumSet;
 import java.util.List;
 
-public class ReindeerEntity extends Donkey implements EntityWithAttackAnimation {
+public class ReindeerEntity extends Donkey implements AttackAnimationMob {
 
     public ReindeerEntity(EntityType<? extends ReindeerEntity> entityType, Level level) {
         super(entityType, level);
@@ -178,29 +179,18 @@ public class ReindeerEntity extends Donkey implements EntityWithAttackAnimation 
     }
 
     @Override
-    public LivingEntity getTarget_() {
+    public @Nullable LivingEntity getAttackTarget() {
         return this.getTarget();
     }
 
     @Override
-    public double getMeleeAttackRangeSqr_(LivingEntity entity) {
-        double width = this.getBbWidth() + entity.getBbWidth();
-        return width * width;
-    }
-
-    public void setAttacking_(boolean attacking) {
+    public void setAttacking(boolean attacking) {
         this.entityData.set(ATTACKING, attacking);
     }
 
-
     @Override
-    public Vec3 getPosition_(int index) {
-        return this.position();
-    }
-
-    @Override
-    public void doHurtTarget_(LivingEntity targetEntity) {
-        this.doHurtTarget(targetEntity);
+    public void performAttack(LivingEntity target) {
+        this.doHurtTarget(target);
     }
 
     public static class ReindeerHerdGoal extends Goal {

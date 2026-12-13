@@ -9,110 +9,110 @@ import net.satisfy.alpinewhispers.core.config.AlpineWhispersConfig;
 @Config.Gui.Background("minecraft:textures/block/powder_snow.png")
 public class AlpineWhispersFabricConfig implements ConfigData {
     @ConfigEntry.Gui.CollapsibleObject
-    public Fog fog = new Fog();
-
-    @ConfigEntry.Gui.CollapsibleObject
-    public Weather weather = new Weather();
-
-    @ConfigEntry.Gui.CollapsibleObject
-    public Bathtub bathtub = new Bathtub();
-
-    @ConfigEntry.Gui.CollapsibleObject
-    public StarTopper starTopper = new StarTopper();
-
-    @ConfigEntry.Gui.CollapsibleObject
-    public InfoOverlay infoOverlay = new InfoOverlay();
+    @ConfigEntry.Gui.Tooltip
+    public FogSettings fog = new FogSettings();
 
     @ConfigEntry.Gui.CollapsibleObject
     @ConfigEntry.Gui.Tooltip
-    public Spawning spawning = new Spawning();
+    public WeatherSettings weather = new WeatherSettings();
 
     @ConfigEntry.Gui.CollapsibleObject
     @ConfigEntry.Gui.Tooltip
-    public Food food = new Food();
+    public BathtubSettings bathtub = new BathtubSettings();
 
-    public static class Fog {
+    @ConfigEntry.Gui.CollapsibleObject
+    @ConfigEntry.Gui.Tooltip
+    public StarTopperSettings starTopper = new StarTopperSettings();
+
+    @ConfigEntry.Gui.CollapsibleObject
+    @ConfigEntry.Gui.Tooltip
+    public SpawningSettings spawning = new SpawningSettings();
+
+    @ConfigEntry.Gui.CollapsibleObject
+    @ConfigEntry.Gui.Tooltip
+    public InfoTooltipsSettings infoTooltips = new InfoTooltipsSettings();
+
+    @ConfigEntry.Gui.CollapsibleObject
+    @ConfigEntry.Gui.Tooltip
+    public FoodSettings food = new FoodSettings();
+
+    public static class FogSettings {
         @ConfigEntry.Gui.Tooltip
-        public boolean enabled = true;
+        public boolean enableFog = true;
         @ConfigEntry.Gui.Tooltip
         @ConfigEntry.BoundedDiscrete(min = 0, max = 200)
-        public int strengthPercent = 100;
+        public int fogStrength = 100;
         @ConfigEntry.Gui.Tooltip
         @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
-        public int startPercent = 0;
+        public int fogStart = 0;
         @ConfigEntry.Gui.Tooltip
         @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
-        public int hazeEndPercent = 70;
+        public int hazeDistance = 70;
         @ConfigEntry.Gui.Tooltip
-        public boolean morning = true;
-        @ConfigEntry.Gui.Tooltip
-        @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
-        public int morningEndPercent = 40;
-        @ConfigEntry.Gui.Tooltip
-        public boolean night = true;
+        public boolean enableMorningMist = true;
         @ConfigEntry.Gui.Tooltip
         @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
-        public int nightEndPercent = 35;
+        public int morningMistDistance = 40;
         @ConfigEntry.Gui.Tooltip
-        public boolean snowfall = true;
-        @ConfigEntry.Gui.Tooltip
-        @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
-        public int snowfallEndPercent = 30;
+        public boolean enableNightMist = true;
         @ConfigEntry.Gui.Tooltip
         @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
-        public int blizzardEndPercent = 12;
+        public int nightMistDistance = 35;
         @ConfigEntry.Gui.Tooltip
-        public boolean hollows = true;
+        public boolean enableSnowfallFog = true;
         @ConfigEntry.Gui.Tooltip
         @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
-        public int hollowEndPercent = 20;
+        public int snowfallFogDistance = 30;
+        @ConfigEntry.Gui.Tooltip
+        @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
+        public int blizzardFogDistance = 12;
+        @ConfigEntry.Gui.Tooltip
+        public boolean enableValleyFog = true;
+        @ConfigEntry.Gui.Tooltip
+        @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
+        public int valleyFogDistance = 20;
         @ConfigEntry.Gui.Tooltip
         @ConfigEntry.BoundedDiscrete(min = 0, max = 90)
-        public int groveThickeningPercent = 30;
+        public int groveFogThickening = 30;
     }
 
-    public static class Weather {
+    public static class WeatherSettings {
         @ConfigEntry.Gui.Tooltip
-        public boolean groveSnow = true;
+        public boolean enableGroveSnow = true;
         @ConfigEntry.Gui.Tooltip
         @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
         public int groveSnowStrength = 15;
         @ConfigEntry.Gui.Tooltip
-        public boolean avalanches = true;
+        public boolean enableAvalanches = true;
         @ConfigEntry.Gui.Tooltip
-        public boolean groveAmbience = true;
+        public boolean enableGroveAmbience = true;
         @ConfigEntry.Gui.Tooltip
-        public boolean fallingNeedles = true;
+        public boolean enableFallingNeedles = true;
     }
 
-    public static class Bathtub {
+    public static class BathtubSettings {
         @ConfigEntry.Gui.Tooltip
-        @ConfigEntry.BoundedDiscrete(min = 1, max = 300)
-        public int fillSeconds = 45;
+        @ConfigEntry.BoundedDiscrete(min = 20, max = 6000)
+        public int bathtubFillDuration = 900;
         @ConfigEntry.Gui.Tooltip
-        public boolean cleansesEffects = true;
+        public boolean enableBathtubCleansing = true;
         @ConfigEntry.Gui.Tooltip
-        public boolean drownsZombies = true;
+        public boolean enableBathtubDrowning = true;
         @ConfigEntry.Gui.Tooltip
-        public boolean steam = true;
+        public boolean enableBathtubSteam = true;
     }
 
-    public static class StarTopper {
+    public static class StarTopperSettings {
         @ConfigEntry.Gui.Tooltip
-        public boolean treeLights = true;
+        public boolean enableTreeLights = true;
         @ConfigEntry.Gui.Tooltip
-        public boolean chime = true;
+        public boolean enableStarChime = true;
     }
 
-    public static class InfoOverlay {
-        @ConfigEntry.Gui.Tooltip
-        public boolean showPrivyInfo = true;
-    }
-
-    public static class Spawning {
+    public static class SpawningSettings {
         @ConfigEntry.Gui.Tooltip
         @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
-        public int reindeerWeight = 22;
+        public int reindeerSpawnWeight = 22;
         @ConfigEntry.Gui.Tooltip
         @ConfigEntry.BoundedDiscrete(min = 1, max = 16)
         public int reindeerMinGroup = 3;
@@ -121,7 +121,7 @@ public class AlpineWhispersFabricConfig implements ConfigData {
         public int reindeerMaxGroup = 5;
         @ConfigEntry.Gui.Tooltip
         @ConfigEntry.BoundedDiscrete(min = 0, max = 100)
-        public int alpineSheepWeight = 18;
+        public int alpineSheepSpawnWeight = 18;
         @ConfigEntry.Gui.Tooltip
         @ConfigEntry.BoundedDiscrete(min = 1, max = 16)
         public int alpineSheepMinGroup = 3;
@@ -132,7 +132,12 @@ public class AlpineWhispersFabricConfig implements ConfigData {
         public boolean replaceVanillaFarmAnimals = true;
     }
 
-    public static class Food {
+    public static class InfoTooltipsSettings {
+        @ConfigEntry.Gui.Tooltip
+        public boolean showPrivyInfo = true;
+    }
+
+    public static class FoodSettings {
         @ConfigEntry.Gui.Tooltip
         @ConfigEntry.BoundedDiscrete(min = 0, max = 20)
         public int reindeerDishNutrition = 6;
@@ -146,39 +151,39 @@ public class AlpineWhispersFabricConfig implements ConfigData {
     }
 
     public void apply() {
-        AlpineWhispersConfig.fogEnabled = fog.enabled;
-        AlpineWhispersConfig.fogStrengthPercent = fog.strengthPercent;
-        AlpineWhispersConfig.fogStartPercent = fog.startPercent;
-        AlpineWhispersConfig.fogHazeEndPercent = Math.max(fog.hazeEndPercent, fog.startPercent + 1);
-        AlpineWhispersConfig.fogMorning = fog.morning;
-        AlpineWhispersConfig.fogMorningEndPercent = Math.max(fog.morningEndPercent, fog.startPercent + 1);
-        AlpineWhispersConfig.fogNight = fog.night;
-        AlpineWhispersConfig.fogNightEndPercent = Math.max(fog.nightEndPercent, fog.startPercent + 1);
-        AlpineWhispersConfig.fogSnowfall = fog.snowfall;
-        AlpineWhispersConfig.fogSnowfallEndPercent = Math.max(fog.snowfallEndPercent, fog.startPercent + 1);
-        AlpineWhispersConfig.fogBlizzardEndPercent = Math.max(fog.blizzardEndPercent, fog.startPercent + 1);
-        AlpineWhispersConfig.fogHollows = fog.hollows;
-        AlpineWhispersConfig.fogHollowEndPercent = Math.max(fog.hollowEndPercent, fog.startPercent + 1);
-        AlpineWhispersConfig.fogGroveThickeningPercent = fog.groveThickeningPercent;
-        AlpineWhispersConfig.groveSnowEnabled = weather.groveSnow;
-        AlpineWhispersConfig.groveSnowStrength = Math.clamp(weather.groveSnowStrength, 1, 100);
-        AlpineWhispersConfig.avalanchesEnabled = weather.avalanches;
-        AlpineWhispersConfig.groveAmbienceEnabled = weather.groveAmbience;
-        AlpineWhispersConfig.fallingNeedlesEnabled = weather.fallingNeedles;
-        AlpineWhispersConfig.bathtubFillSeconds = bathtub.fillSeconds;
-        AlpineWhispersConfig.bathtubCleansesEffects = bathtub.cleansesEffects;
-        AlpineWhispersConfig.bathtubDrownsZombies = bathtub.drownsZombies;
-        AlpineWhispersConfig.bathtubSteam = bathtub.steam;
-        AlpineWhispersConfig.starTreeLights = starTopper.treeLights;
-        AlpineWhispersConfig.starChime = starTopper.chime;
-        AlpineWhispersConfig.showPrivyInfo = infoOverlay.showPrivyInfo;
-        AlpineWhispersConfig.reindeerSpawnWeight = spawning.reindeerWeight;
+        AlpineWhispersConfig.fogEnabled = fog.enableFog;
+        AlpineWhispersConfig.fogStrengthPercent = fog.fogStrength;
+        AlpineWhispersConfig.fogStartPercent = fog.fogStart;
+        AlpineWhispersConfig.fogHazeEndPercent = Math.max(fog.hazeDistance, fog.fogStart + 1);
+        AlpineWhispersConfig.fogMorning = fog.enableMorningMist;
+        AlpineWhispersConfig.fogMorningEndPercent = Math.max(fog.morningMistDistance, fog.fogStart + 1);
+        AlpineWhispersConfig.fogNight = fog.enableNightMist;
+        AlpineWhispersConfig.fogNightEndPercent = Math.max(fog.nightMistDistance, fog.fogStart + 1);
+        AlpineWhispersConfig.fogSnowfall = fog.enableSnowfallFog;
+        AlpineWhispersConfig.fogSnowfallEndPercent = Math.max(fog.snowfallFogDistance, fog.fogStart + 1);
+        AlpineWhispersConfig.fogBlizzardEndPercent = Math.max(fog.blizzardFogDistance, fog.fogStart + 1);
+        AlpineWhispersConfig.fogHollows = fog.enableValleyFog;
+        AlpineWhispersConfig.fogHollowEndPercent = Math.max(fog.valleyFogDistance, fog.fogStart + 1);
+        AlpineWhispersConfig.fogGroveThickeningPercent = fog.groveFogThickening;
+        AlpineWhispersConfig.groveSnowEnabled = weather.enableGroveSnow;
+        AlpineWhispersConfig.groveSnowStrength = weather.groveSnowStrength;
+        AlpineWhispersConfig.avalanchesEnabled = weather.enableAvalanches;
+        AlpineWhispersConfig.groveAmbienceEnabled = weather.enableGroveAmbience;
+        AlpineWhispersConfig.fallingNeedlesEnabled = weather.enableFallingNeedles;
+        AlpineWhispersConfig.bathtubFillDuration = bathtub.bathtubFillDuration;
+        AlpineWhispersConfig.bathtubCleansesEffects = bathtub.enableBathtubCleansing;
+        AlpineWhispersConfig.bathtubDrownsZombies = bathtub.enableBathtubDrowning;
+        AlpineWhispersConfig.bathtubSteam = bathtub.enableBathtubSteam;
+        AlpineWhispersConfig.starTreeLights = starTopper.enableTreeLights;
+        AlpineWhispersConfig.starChime = starTopper.enableStarChime;
+        AlpineWhispersConfig.reindeerSpawnWeight = spawning.reindeerSpawnWeight;
         AlpineWhispersConfig.reindeerMinGroup = spawning.reindeerMinGroup;
         AlpineWhispersConfig.reindeerMaxGroup = Math.max(spawning.reindeerMaxGroup, spawning.reindeerMinGroup);
-        AlpineWhispersConfig.alpineSheepSpawnWeight = spawning.alpineSheepWeight;
+        AlpineWhispersConfig.alpineSheepSpawnWeight = spawning.alpineSheepSpawnWeight;
         AlpineWhispersConfig.alpineSheepMinGroup = spawning.alpineSheepMinGroup;
         AlpineWhispersConfig.alpineSheepMaxGroup = Math.max(spawning.alpineSheepMaxGroup, spawning.alpineSheepMinGroup);
         AlpineWhispersConfig.replaceVanillaFarmAnimals = spawning.replaceVanillaFarmAnimals;
+        AlpineWhispersConfig.showPrivyInfo = infoTooltips.showPrivyInfo;
         AlpineWhispersConfig.reindeerDishNutrition = food.reindeerDishNutrition;
         AlpineWhispersConfig.reindeerDishSaturation = food.reindeerDishSaturation;
     }
