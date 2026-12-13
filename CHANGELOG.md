@@ -7,6 +7,9 @@
 * Frosty brick tooltips now show the controls like the other Let's Do mods
 * Items and blocks now show their rarity in the tooltip, like the other Let's Do mods
 
+**Added**
+* Brazilian Portuguese translation (thanks to Brun333rp)
+
 **Fixed**
 * Some blocks were missing their models and names when the mod was built from source
 * Layered Alpine Gneiss Bricks could be duplicated in the Stonecutter. They are now cut from Alpine Gneiss Bricks instead
