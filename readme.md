@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="https://lets-do.ch/assets/mod-logos/alpine_whispers.webp" width="800">
-</p>
+![Alpine Whispers](https://lets-do.ch/assets/mod-logos/alpine_whispers.webp?v=3)
 
 <br>
 
@@ -133,6 +131,6 @@ A winter village lives in the small details.
 
 <p align="center">
   <a href="https://github.com/Let-s-Do-Collection/Let-s-Do-Collection">GitHub</a> •
-  <a href="https://discord.gg/Jb2bgpYr">Discord</a> •
+  <a href="https://discord.gg/xa8DCaYFyq">Discord</a> •
   <a href="https://www.patreon.com/c/u78595058">Patreon</a>
 </p>

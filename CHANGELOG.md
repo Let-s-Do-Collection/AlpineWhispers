@@ -1,3 +1,25 @@
+[1.0.6]
+
+**Added**
+* Arolla Pine furniture (Table, Chair, Cabinet, Wall Cabinet, Cooking Aisle, Dresser, Wardrobe, Sofa and Washbasin) can now be used as furnace fuel
+* Arolla Pine Saplings can now be composted
+
+**Changed**
+* Arolla Pine Leaves are now mined faster with a hoe
+* Hoarfrost Grass and Tall Hoarfrost Grass no longer count as flowers
+* The config screen now shows the new Alpine Whispers logo
+
+**Fixed**
+* Arolla Pine Saplings could not be placed in a Flower Pot
+* Breaking Tree Baubles only dropped the leaves, the baubles themselves were lost
+* The Star Topper did not count Tree Baubles directly below it as part of a decorated tree
+* Sink, Bathtub, Privy and Arolla Pine Smoker dropped nothing when broken with a pickaxe
+* The Arolla Pine Bed was not recognized as a bed by other mods and tags
+* Wrong German names for the Snow Gentian and the Potted Christmas Rose
+* Missing German translations, mainly in the config screen and advancements
+
+***
+
 [1.0.5]
 
 **Changed**

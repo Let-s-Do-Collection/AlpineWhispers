@@ -32,6 +32,7 @@ public class AlpineWhispers {
 
     public static void commonInit() {
         FlammableBlockRegistry.init();
+        FurnaceFuelRegistry.init();
         AxeItemHooks.addStrippable(ObjectRegistry.AROLLA_PINE_LOG.get(), ObjectRegistry.STRIPPED_AROLLA_PINE_LOG.get());
         AxeItemHooks.addStrippable(ObjectRegistry.AROLLA_PINE_WOOD.get(), ObjectRegistry.STRIPPED_AROLLA_PINE_WOOD.get());
     }

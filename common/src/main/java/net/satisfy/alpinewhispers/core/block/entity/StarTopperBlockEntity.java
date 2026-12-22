@@ -103,7 +103,11 @@ public class StarTopperBlockEntity extends BlockEntity {
     }
 
     private static boolean onTree(Level level, BlockPos pos) {
-        return level.getBlockState(pos.below()).is(BlockTags.LEAVES) || level.getBlockState(pos.below(2)).is(BlockTags.LEAVES);
+        return isTreeBlock(level.getBlockState(pos.below())) || isTreeBlock(level.getBlockState(pos.below(2)));
+    }
+
+    private static boolean isTreeBlock(BlockState state) {
+        return state.is(BlockTags.LEAVES) || state.getBlock() instanceof TreeBaublesBlock;
     }
 
     private static boolean isNight(Level level) {
