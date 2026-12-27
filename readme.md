@@ -1,4 +1,6 @@
-![Alpine Whispers](https://lets-do.ch/assets/mod-logos/alpine_whispers.webp?v=3)
+<p align="center">
+  <img src="https://lets-do.ch/assets/mod-logos/alpine_whispers.webp?v=3" width="500" alt="Alpine Whispers">
+</p>
 
 <br>
 
@@ -112,7 +114,7 @@ A winter village lives in the small details.
 <br>
 
 <a href="https://lets-do.ch/mods/">
-  <img src="https://github.com/Let-s-Do-Collection/Let-s-Do-Collection/raw/main/LOGO.png?raw=true" width="350" alt="The Let’s Do Collection">
+  <img src="https://lets-do.ch/assets/mod-logos/the_lets_do_collection.webp" width="350" alt="The Let’s Do Collection">
 </a>
 
 <br>

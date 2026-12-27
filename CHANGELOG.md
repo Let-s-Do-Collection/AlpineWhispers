@@ -1,3 +1,16 @@
+[1.0.7]
+
+**Added**
+* Wolves will not also eat raw and cooked Reindeer
+
+**Fixed**
+* Stripped Arolla Pine Logs and Wood could not be used in recipes that used common tags
+* Arolla Pine Fences, Fence Gates, Windows and Window Panes, Reindeer meat and the Winter Magic Music Disc were missing from the common tags _as well!_
+* The Homespun Carpet was not recognized as a carpet
+* Hoarfrost Grass and Tall Hoarfrost Grass blocked trees from growing and Bookshelves from powering an Enchanting Table
+
+***
+
 [1.0.6]
 
 **Added**
